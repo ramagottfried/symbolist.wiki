@@ -1,4 +1,8 @@
-## DOXYGEN :
+## Writing and Generating documentation :
+
+SYMBOLIST uses the Doxygen tool to write and generate the code documentation. The next sections presents how to install Doxygen and how to use it, and in addition, how to write block comments so they could be integrated in the docs.
+
+### DOXYGEN :
 
 The Doxygen progam enables the automatic generation of documentation following 
 the instructions contained in the configuration file (the Doxyfile).
