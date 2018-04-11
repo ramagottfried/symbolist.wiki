@@ -6,5 +6,5 @@ In this wiki, you will find documentation on how to use the SYMBOLIST software, 
 The [README](https://github.com/ramagottfried/symbolist) file exposes where to find and how to use SYMBOLIST Max and OpenMusic objects.
 
 ## Menu
-[For Developers](https://github.com/ramagottfried/symbolist/wiki/For-Developers)
-[User Documentation](https://github.com/ramagottfried/symbolist/wiki/User-Documentation)
+- [For Developers](https://github.com/ramagottfried/symbolist/wiki/For-Developers)
+- [User Documentation](https://github.com/ramagottfried/symbolist/wiki/User-Documentation)
