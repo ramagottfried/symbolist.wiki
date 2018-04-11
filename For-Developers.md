@@ -1,6 +1,3 @@
-# symbolist
-A library for graphic/symbolic score editing
-
 ## DOXYGEN :
 
 The Doxygen progam enables the automatic generation of documentation following 
