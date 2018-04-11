@@ -1,1 +1,1 @@
-Symbolist Wiki
+SYMBOLIST Wiki
