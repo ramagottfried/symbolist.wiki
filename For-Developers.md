@@ -4,9 +4,9 @@ SYMBOLIST uses the Doxygen tool to write and generate the code documentation. Th
 
 ### DOXYGEN :
 
-The Doxygen progam enables the automatic generation of documentation following 
+The Doxygen program enables the automatic generation of documentation following 
 the instructions contained in the configuration file (the Doxyfile).
-To generate the doc, download the Doxygen .dmg at http://www.stack.nl/~dimitri/doxygen/download.html.
+To generate the doc, download the Doxygen binary corresponding to your OS at http://www.stack.nl/~dimitri/doxygen/download.html.
 When the download is completed, add the binaries to your PATH variable :
 ```
 export PATH=$PATH:/Applications/Doxygen.app/Resources
