@@ -1,4 +1,11 @@
-## Writing and generating documentation
+This section intends to give people, who wants to contribute to the symbolist project, informations and advices about how to develop, compile or write documentation for the project.
+
+## Menu
+* Setting up the developing environment
+* Development guidelines & coding styles
+* [Writing and generating documentation](#writing-and-generating-documentation)
+
+## Writing and generating documentation (#writing-and-generating-documentation)
 
 SYMBOLIST uses the Doxygen tool to write and generate the code documentation. The next sections presents how to install Doxygen and how to use it, and in addition, how to write block comments so they could be integrated in the docs.
 
