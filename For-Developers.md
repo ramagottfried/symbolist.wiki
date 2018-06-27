@@ -1,9 +1,22 @@
 This section intends to give people, who wants to contribute to the symbolist project, informations and advices about how to develop, compile or write documentation for the project.
 
 ## Menu
-* Setting up the developing environment
-* Development guidelines & coding styles
+* [Project's architecture](#project-s-architecture)
+* [Setting up the developing environment](#setting-up-the-developing-environment)
+* [Development guidelines & coding styles](#development-guidelines-coding-styles)
 * [Writing and generating documentation](#writing-and-generating-documentation)
+
+## Project's architecture
+Here is described the architecture of the symbolist project.
+
+
+## Setting up the developing environment
+For now the development, and deployment of the symbolist software have been executed on the macOS platform only. Therefore, the following instructions about how to set up the working environment for symbolist are described only for the macOS platform. However, in the future, instructions for the setting of symbolist in other platforms will be added.   
+
+### MacOS 
+The following configuration have been tested in macOS Sierra (v.10.12.6). Please, do follow each one of the steps described below in order to set the working environment for symbolist.
+
+## Development guidelines & coding styles
 
 ## Writing and generating documentation
 
