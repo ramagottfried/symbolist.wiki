@@ -3,7 +3,7 @@ This section intends to give people, who wants to contribute to the symbolist pr
 ## Menu
 * [Pre-requisites](pre-requisites)
 * [Project's architecture](#project-s-architecture)
-* [Setting up the developing environment](#setting-up-the-developing-environment)
+* [Setting up the work environment](#setting-up-the-developing-environment)
 * [Development guidelines & coding styles](#development-guidelines-coding-styles)
 * [Writing and generating documentation](#writing-and-generating-documentation)
 
@@ -24,7 +24,7 @@ Here is described the architecture of the symbolist project.
 * **symbolist.jucer**: the symbolist Projucer file, to manage and generate projects for specific IDE (XCode, Visual Studio…).
 * **symbolist-deploy**: bash script to automate the deployment of symbolist as a Max and an OpenMusic object. 
 
-## Setting up the developing environment
+## Setting up the work environment
 For now the development, and deployment of the symbolist software have been tested on the macOS platform only. Therefore, the following instructions about how to set up the working environment for symbolist are described only for macOS. However, in the future, instructions for the setting of symbolist in other platforms will be added.   
 
 ### MacOS 
