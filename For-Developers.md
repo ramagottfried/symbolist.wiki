@@ -23,10 +23,11 @@ Here is described the architecture of the symbolist project.
 For now the development, and deployment of the symbolist software have been tested on the macOS platform only. Therefore, the following instructions about how to set up the working environment for symbolist are described only for macOS. However, in the future, instructions for the setting of symbolist in other platforms will be added.   
 
 ### MacOS 
-The following configuration have been tested in macOS Sierra (v.10.12.6). Please, do follow each one of the steps described below in order to set the working environment for symbolist. Then, if you still can't manage to compile or run the symbolist project contact the assistance at +33 6 78… just kidding.
+The following configuration have been tested in macOS Sierra (v.10.12.6). Please, do follow each one of the steps described below in order to set the working environment for symbolist. The location of each folder, containing libraries and source code, is specified and must be respected, in order to match the relative pathes of the XCode project. 
 
 * **Get JUCE**. symbolist is developed using the JUCE C++ Library. In order to compile and run symbolist, you need to download the JUCE Library (https://shop.juce.com/get-juce/download) and place the downloaded JUCE folder at the same level of your symbolist repository. Currently, version 5.2 of the JUCE library is used. Trouble can be experienced when trying to compile symbolist with an earlier version of JUCE (5.3, for example).
-* ****
+* **libo and libomax**. The libo and libomax libraries ([CNMAT](http://cnmat.berkeley.edu/), Berkeley) are used to handle the underlying OSC ([Open Sound Control](http://opensoundcontrol.org/introduction-osc)) structure of symbols in a symbolist score. In order to compile the symbolist project, download the libo and libomax git repositories from their respective GitHub pages ([libo](https://github.com/CNMAT/libo), [libomax](https://github.com/CNMAT/libomax)), and place them at the same level than your symbolist repository. 
+Then, generate the libo.a and libomax.a static library files by following the instructions written in libo and libomax GitHub pages. Let libo.a and libomax.a in their original folders (libo.a in libo, and libomax.a in libomax).   
 
 ## Development guidelines & coding styles
 
