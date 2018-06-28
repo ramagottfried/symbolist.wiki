@@ -45,6 +45,7 @@ If the previous steps are correctly followed, the directory containing your symb
 ```  
 
 ## Development guidelines & coding styles
+Not yet written.
 
 ## Writing and generating documentation
 
