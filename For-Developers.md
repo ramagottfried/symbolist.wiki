@@ -16,12 +16,17 @@ Here is described the architecture of the symbolist project.
 * **Doxygen**: contains the *doxyfile* to generate the Doxygen documentation in html format.
 * **OM**: contains all files related to the integration of symbolist in the OpenMusic language.
 * **max**: contains all files related to the integration of symbolist in the Max language.
+* **symbolist.jucer**: the symbolist Projucer file, to manage and generate projects for specific IDE (XCode, Visual Studio…).
+* **symbolist-deploy**: bash script to automate the deployment of symbolist as a Max and an OpenMusic object. 
 
 ## Setting up the developing environment
-For now the development, and deployment of the symbolist software have been executed on the macOS platform only. Therefore, the following instructions about how to set up the working environment for symbolist are described only for the macOS platform. However, in the future, instructions for the setting of symbolist in other platforms will be added.   
+For now the development, and deployment of the symbolist software have been tested on the macOS platform only. Therefore, the following instructions about how to set up the working environment for symbolist are described only for macOS. However, in the future, instructions for the setting of symbolist in other platforms will be added.   
 
 ### MacOS 
-The following configuration have been tested in macOS Sierra (v.10.12.6). Please, do follow each one of the steps described below in order to set the working environment for symbolist.
+The following configuration have been tested in macOS Sierra (v.10.12.6). Please, do follow each one of the steps described below in order to set the working environment for symbolist. Then, if you still can't manage to compile or run the symbolist project contact the assistance at +33 6 78… just kidding.
+
+* **Get JUCE**. symbolist is developed using the JUCE C++ Library. In order to compile and run symbolist, you need to download the JUCE Library (https://shop.juce.com/get-juce/download) and place the downloaded JUCE folder at the same level of your symbolist repository. Currently, version 5.2 of the JUCE library is used. Trouble can be experienced when trying to compile symbolist with an earlier version of JUCE (5.3, for example).
+* ****
 
 ## Development guidelines & coding styles
 
