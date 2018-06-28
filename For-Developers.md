@@ -1,6 +1,7 @@
 This section intends to give people, who wants to contribute to the symbolist project, informations and advices about how to develop, compile or write documentation for the project.
 
 ## Menu
+* [Pre-requisites](pre-requisites)
 * [Project's architecture](#project-s-architecture)
 * [Setting up the developing environment](#setting-up-the-developing-environment)
 * [Development guidelines & coding styles](#development-guidelines-coding-styles)
