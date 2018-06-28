@@ -6,6 +6,10 @@ This section intends to give people, who wants to contribute to the symbolist pr
 * [Development guidelines & coding styles](#development-guidelines-coding-styles)
 * [Writing and generating documentation](#writing-and-generating-documentation)
 
+## Pre-requisites
+* **Warning!** For now, symbolist have been compiled, tested and executed only under the macOS platform (starting with version 10.10 Yosemite). Thus, all instructions and informations published here are worth only for this paltform.  
+* **Bravura font**. symbolist uses the Bravura font to integrate traditional music notation symbols in its palette. Therefore, the Bravura font must be installed in your computer if you want to use these symbols. You can download the Bravura font at https://www.smufl.org/fonts/. To complete the installation of the Bravura font, copy the bravura_metadata.json file (you'll find it in the Bravura font zip file) into your /Library/Fonts/bravura folder (create this folder if it doesn't exist).
+
 ## Project's architecture
 Here is described the architecture of the symbolist project.
 
