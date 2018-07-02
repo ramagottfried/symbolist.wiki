@@ -51,7 +51,7 @@ If the previous steps are correctly followed, the directory containing your symb
 
 ## Development guidelines
 
-This section exposes guidelines to develop the symbolist application, regarding the philosophy of the Model-View-Controller paradigm.
+This section exposes guidelines to develop the symbolist application and advices regarding the Model-View-Controller paradigm.
 
 ### The Model-View-Controller architecture
 
