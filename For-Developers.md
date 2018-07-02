@@ -55,11 +55,13 @@ The following figure describes the UML class diagram representing our MVC API.
 
 [[https://github.com/ramagottfried/symbolist/blob/master/Documentation/Images/SymbolistMVCAPI.png|alt="MVC API for symbolist"]]
 
-The *Observer* and *Observable* classes provide an implementation of the *Observer* design pattern. This pattern is used in a MVC architecture to enable the communication between the model (here represented by the *SymbolistModel* class) and its related views and controllers. Each time a information is updated in the model, the views and controllers of the application are informed, leveraging the notification system (the method *notify* is executed by the model, asking all its observers to perform their *update* method). Views and controllers of the application are therefore subclasses of the *Observer*, meaning that they are observing the model, which inherits from the *Observable* class.
+The *Observer* and *Observable* classes provide an implementation of the *Observer* design pattern. This pattern is used in a MVC architecture to enable the communication between the model (here represented by the *SymbolistModel* class) and its related views and controllers. Each time a information is updated in the model, the views and controllers of the application are informed, leveraging the notification system (the method *notify* is executed by the model, asking all its observers to perform their *update* method). Views and controllers of the application are therefore subclasses of the *Observer* class, meaning that they are observing the model, which inherits from the *Observable* class.
+
+Two abstract superclasses describing the concept of *View* and *Controller* are then inheriting from the *Observer* class. The *View* and *Controller* classes are abstract, considering that the *update* method received from the *Observer* class is still undefined at this level. Concrete views and controllers will determine their own *update* behavior. 
 
 ## Writing and generating documentation
 
-SYMBOLIST uses the Doxygen tool to write and generate the code documentation. The next sections presents how to install Doxygen and how to use it, and in addition, how to write block comments so they could be integrated in the docs.
+SYMBOLIST uses the Doxygen tool to write and generate the code documentation. The next section presents how to install Doxygen and how to use it, and in addition, how to write block comments so they could be integrated in the docs.
 
 ### DOXYGEN :
 
