@@ -51,13 +51,17 @@ If the previous steps are correctly followed, the directory containing your symb
 
 ## Development guidelines & coding styles
 The symbolist's software architecture follows the Model-View-Controller (MVC) pattern. As the JUCE framework doesn't provide generic classes to implement the MVC in its applications, an MVC API of our own "brew" is integrated in symbolist.
-The following figure describes the UML class diagram representing our MVC API.
+The figure 1 describes the UML class diagram representing our MVC API.
 
-[[https://github.com/ramagottfried/symbolist/blob/master/Documentation/Images/SymbolistMVCAPI.png|alt="MVC API for symbolist"]]
+[[https://github.com/ramagottfried/symbolist/blob/master/Documentation/Images/SymbolistMVCAPI.png|alt="MVC API for symbolist"]]*Figure 1. An MVC API for symbolist.*
 
 The *Observer* and *Observable* classes provide an implementation of the *Observer* design pattern. This pattern is used in a MVC architecture to enable the communication between the model (here represented by the *SymbolistModel* class) and its related views and controllers. Each time a information is updated in the model, the views and controllers of the application are informed, leveraging the notification system (the method *notify* is executed by the model, asking all its observers to perform their *update* method). Views and controllers of the application are therefore subclasses of the *Observer* class, meaning that they are observing the model, which inherits from the *Observable* class.
-
 Two abstract superclasses describing the concept of *View* and *Controller* are then inheriting from the *Observer* class. The *View* and *Controller* classes are abstract, considering that the *update* method received from the *Observer* class is still undefined at this level. Concrete views and controllers will determine their own *update* behavior. 
+The *SymbolistModel* class, representing the model of the symbolist application, is a concrete class. The model concept is not represented by another abstract class, as for the controller and view concepts, because it added nothing to the *Observable* class, from which it would have been inheriting if implemented. Indeed, an application model is a much broader than controller or view, as it can practically represent anything. 
+
+Figure 2 shows how views and controllers composing the symbolist application inherits from the *View* and *Controller* abstract classes, and how the application's main view is divided in multiple subviews, structure which is replicated in the controller part.
+
+[[https://github.com/ramagottfried/symbolist/blob/master/Documentation/Images/AppliedMVC.png|alt="MVC applied to symbolist"]]*Figure 2. Applying the MVC pattern in symbolist.*
 
 ## Writing and generating documentation
 
