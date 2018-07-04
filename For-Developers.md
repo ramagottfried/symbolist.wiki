@@ -85,21 +85,26 @@ First, we need a graphic component representing the code editor. This component 
 Then, we need to determine where this new graphic component should be placed in the views hierarchy. We have two choices: either the *DrawingToolsComponent* is a child view of the *PaletteComponent*, or it is a child view of the *SymbolistMainComponent*. What is important is to choose the parent view of our *DrawingToolsComponent* according to what makes more sense regarding the application structure. Here, we can imagine that our code editor is toggled by a button located in the *PaletteComponent*. So, setting *DrawingToolsComponent* as a child view of the *PaletteComponent* will save us some code writing. Indeed, it is easier for the *PaletteComponent* to toggle the code editor, than to ask the *SymbolistMainComponent* to toggle the code editor when the button is clicked.
 
 Now that the *DrawingToolsComponent* is set as a child view of the *PaletteComponent*, we are free to associate it to a new controller, the *DrawingToolsController*, or to estimate that the *DrawingToolsComponent* doesn't need a new controller as it can use the controller associated with its parent view (the *PaletteController*). For the example to be exhaustive, we will demonstrate how to proceed to associate a new *DrawingToolsController* to our *DrawingToolsComponent*.
-To do so, the *DrawingToolsComponent* (respectively *DrawingToolsController*) class must inherit from the *View* (respectively *Controller*) class, which is a templated class. The figure 4 shows the source code for the definition of the *DrawingToolsComponent* and the *DrawingToolsController* classes.
+To do so, the *DrawingToolsComponent* (respectively *DrawingToolsController*) class must inherit from the *View* (respectively *Controller*) class, which is a templated class. The listing 1 shows the source code for the definition of the *DrawingToolsComponent* and the *DrawingToolsController* classes.
 ```C++
 
 class DrawingToolsComponent : public class Component,
                               public class View<SymbolistModel, DrawingToolsController>
 {
+    void update() override;
     // ...
 }
 
 class DrawingToolsController : public class Controller<SymbolistModel, DrawingToolsComponent>
 {
+    void update() override;
     // ...
 }
 
 ```
+*Listing 1. Definition of the DrawingToolsComponent and DrawingToolsController classes.*
+
+The *View* (resp. *Controller*) class is a templated class receiving to template arguments. The first argument corresponds to the class of the model associated with the view (resp. the controller), and the second argument is the type of the controller (resp. view) associated with the view (resp. controller). 
 
 ## Writing and generating documentation
 
