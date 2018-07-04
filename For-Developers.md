@@ -63,7 +63,7 @@ The figure 1 describes the UML class diagram representing our MVC API.
 The *Observer* and *Observable* classes provide an implementation of the *Observer* design pattern. This pattern is used in a MVC architecture to enable the communication between the model (here represented by the *SymbolistModel* class) and its related views and controllers. Each time a information is updated in the model, the views and controllers of the application are informed, leveraging the notification system (the method *notify* is executed by the model, asking all of its observers to perform their *update* method). Views and controllers of the application are therefore subclasses of the *Observer* class, meaning that they are observing the model, which inherits from the *Observable* class.
 
 Two abstract superclasses describing the concept of *View* and *Controller* are then inheriting from the *Observer* class. The *View* and *Controller* classes are abstract, considering that the *update* method received from the *Observer* class is still undefined at this level. Concrete views and controllers will determine their own *update* behavior. 
-The *SymbolistModel* class, representing the model of the symbolist application, is a concrete class. The model concept is not represented by another abstract class, as for the controller and view concepts, because it added nothing to the *Observable* class, from which it would have been inheriting if implemented. Indeed, an application model is a much broader concept than controller or view, as it can practically represent anything. 
+The *SymbolistModel* class, representing the model of the symbolist application, is a concrete class. The model concept is not represented by another abstract class, as for the controller and view concepts, because it added nothing to the *Observable* class, from which it would have been inheriting. Indeed, an application model is a much broader concept than controller or view, as it can practically represent anything. 
 
 Figure 2 shows how views and controllers composing the symbolist application inherits from the *View* and *Controller* abstract classes, and how the application's main view is divided in multiple subviews, structure which is replicated in the controller part.
 
@@ -71,10 +71,17 @@ Figure 2 shows how views and controllers composing the symbolist application inh
 
 The symbolist's graphic interface is composed of a main view (instance of the *SymbolistMainComponent* class), subdivided in subviews: the score, the palette, the inspector… 
 Therefore, the composition of the symbolist's GUI is hierarchical; the main view references the score, palette and inspector views as its childs. For now, the view hierarchy is only one level deep, but each subview can reference its own subviews, etc. The controller hierarchy mirrors the view hierarchy; each view is accompanied by its own controller. An view-controller couple is responsible for handling a specific set of interactions with the user. For instance, the *InspectorComponent-InspectorController* couple is responsible for handling all interactions regarding the symbol inspector, which permits to update the properties of a symbol's inner OSC bundle.  
+The *SymbolistModel* class references the *Score* and *Palette* classes which are the main entities of the application model.
 
 ### Developing in the MVC style
 
-To explain how to develop new functionalities in symbolist in a way that observes the MVC architecture, the following example is proposed.
+To explain how to develop new functionalities in symbolist in a way that observes the MVC architecture, the following example is proposed. Let us say that we want to add a new code editor to define new drawing tools (which can be defined by a script) and add them to the palette. The first question to ask is: do we need a new view-controller couple to implement this functionality?
+
+Before, answering that question, we definitely need a graphic component representing the code editor. This component can be of type *CodeBoxComponent* (defined in symbolist), or can be a specialization of the *CodeBoxComponent* class that we will call the *DrawingToolsComponent* class. 
+
+> Code guideline: Classes representing graphic components are suffixed by the word *Component* in symbolist.
+
+Then, we need to determine where this new graphic component should be placed in the view hierarchy of the symbolist application. We have two choices: either the *DrawingToolsComponent* is a child view of the *PaletteComponent*, or it is a child view of the *SymbolistMainComponent*. What is important is to choose the parent view of our *DrawingToolsComponent* according to what makes more sense regarding the application structure. Here, we can imagine that our code editor is toggled by a button located in the *PaletteComponent*. So, setting *DrawingToolsComponent* as a child view of the *PaletteComponent* will save us some code writing. Indeed, it is easier for the *PaletteComponent* to toggle the code editor, than to ask the *SymbolistMainComponent* to toggle the code editor when the button is clicked.
 
 ## Writing and generating documentation
 
