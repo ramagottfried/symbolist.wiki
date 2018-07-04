@@ -74,13 +74,16 @@ Therefore, the composition of the symbolist's GUI is hierarchical; the main view
 
 ### Developing in the MVC style
 
-To explain how to develop new functionalities in symbolist in a way that observes the MVC architecture, the following example is proposed. Let us say that we want to add a new code editor to define new drawing tools (which can be created by a script) and add them to the palette. 
+To explain how to develop new functionalities in symbolist in a way that observes the MVC architecture, the following example is proposed. Let us consider the addition of a new code editor window in symbolist, to define new drawing tools by scripting and adding these tools to the palette. 
 
-First, we definitely need a graphic component representing the code editor. This component can be of type *CodeBoxComponent* (defined in symbolist), or can be a specialization of the *CodeBoxComponent* class that we will call the *DrawingToolsComponent* class. 
+First, we need a graphic component representing the code editor. This component can be a *CodeBoxComponent* (defined in symbolist), or can be a specialization of the *CodeBoxComponent* class that we will call the *DrawingToolsComponent* class. 
 
 > Code guideline: Classes representing graphic components are suffixed by the word *Component* in symbolist.
 
 Then, we need to determine where this new graphic component should be placed in the views hierarchy. We have two choices: either the *DrawingToolsComponent* is a child view of the *PaletteComponent*, or it is a child view of the *SymbolistMainComponent*. What is important is to choose the parent view of our *DrawingToolsComponent* according to what makes more sense regarding the application structure. Here, we can imagine that our code editor is toggled by a button located in the *PaletteComponent*. So, setting *DrawingToolsComponent* as a child view of the *PaletteComponent* will save us some code writing. Indeed, it is easier for the *PaletteComponent* to toggle the code editor, than to ask the *SymbolistMainComponent* to toggle the code editor when the button is clicked.
+
+Now that the *DrawingToolsComponent* is set as a child view of the *PaletteComponent*, we are free to associate it to a new controller, the *DrawingToolsController*, or to estimate that the *DrawingToolsComponent* doesn't need a new controller as it can use the controller associated with its parent view (the *PaletteController*). For the example to be exhaustive, we will demonstrate how to proceed to associate a new *DrawingToolsController* to our *DrawingToolsComponent*.
+To do so, the *DrawingToolsComponent* (respectively *DrawingToolsController*) class must inherit from the *View* (respectively *Controller*) class, which is a templated class. The figure 3 shows the source code for the definition of the *DrawingToolsComponent* and the *DrawingToolsController* classes.
 
 ## Writing and generating documentation
 
