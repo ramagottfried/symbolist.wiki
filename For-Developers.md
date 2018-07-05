@@ -94,7 +94,11 @@ class DrawingToolsComponent : public Component,
                               public View<SymbolistModel, DrawingToolsController>
 {
 public:
-
+    
+    /**
+     * Calls the drawing tools controller when the "add to palette" button
+     * is clicked.
+     */
     inline void buttonClicked(Button& button)
     {
         if (button == &add_to_palette_button)
@@ -269,8 +273,14 @@ private:
     DrawingToolsComponent drawing_tools_view;
 
 }
-``` 
+```
+*Listing 2. Linking of the DrawingToolsComponent and DrawingToolsController classes.* 
 
+As shown in the listing 2, the linking between *DrawingToolsController* and *DrawingToolsView* is done in the *setView* and *setController* methods of the *PaletteController* and *PaletteComponent* classes.
+
+The figure 4 summarizes the chain of interactions between the different symbolist's components involved in the new drawing tools functionality.
+
+[[https://github.com/ramagottfried/symbolist/blob/master/Documentation/Images/DrawingToolsComponentWorkflow.png|alt="Drawing Tools Component Workflow"]]*Figure 4. A workflow for the new drawing tools functionality.*
 
 ## Writing and generating documentation
 
