@@ -1,6 +1,6 @@
 This section intends to give people, who wants to contribute to the symbolist project, informations and advices about how to develop, compile or write documentation for the project.
 
-## Menu
+## Content
 * [Pre-requisites](pre-requisites)
 * [Project's architecture](#project-s-architecture)
 * [Setting up the work environment](#setting-up-the-developing-environment)
@@ -87,7 +87,9 @@ Then, we need to determine where this new graphic component should be placed in 
 Now that the *DrawingToolsComponent* is set as a child view of the *PaletteComponent*, we are free to associate it to a new controller, the *DrawingToolsController*, or to estimate that the *DrawingToolsComponent* doesn't need a new controller as it can use the controller associated with its parent view (the *PaletteController*). For the example to be exhaustive, we will demonstrate how to proceed to associate a new *DrawingToolsController* to our *DrawingToolsComponent*.
 To do so, the *DrawingToolsComponent* (respectively *DrawingToolsController*) class must inherit from the *View* (respectively *Controller*) class, which is a templated class. The listing 1 shows the source code for the definition of the *DrawingToolsComponent* and the *DrawingToolsController* classes.
 ```C++
-
+/**
+ * DrawingToolsComponent class.
+ */
 class DrawingToolsComponent : public Component,
                               public View<SymbolistModel, DrawingToolsController>
 {
@@ -113,6 +115,9 @@ private:
     string code_script;
 }
 
+/**
+ * DrawingToolsController class.
+ */
 class DrawingToolsController : public Controller<SymbolistModel, DrawingToolsComponent>
 {
 public:
@@ -134,9 +139,10 @@ public:
 ```
 *Listing 1. Definition of the DrawingToolsComponent and DrawingToolsController classes.*
 
-The *View* (resp. *Controller*) class is a templated class receiving to template arguments. The first argument corresponds to the class of the model associated with the view (resp. the controller), and the second argument is the type of the controller (resp. view) associated with the view (resp. controller). 
-In the listing 1, the first template argument is the *SymbolistModel* for both controller and view as there is only one model, shared by all controllers and views, in the symbolist application.
-After specifying the type of the controller (resp. the view) associated with a view (resp. a controller), controller and view must be explicitly linked together, and to the model. The listing 2 exemplifies the linking phase between *DrawingToolsController* and *DrawingToolsComponent*, which is done in their respective parent classes, *PaletteController* and *PaletteComponent*.
+The *View* (resp. *Controller*) class is a templated class receiving two template arguments. The first argument corresponds to the class of the model associated with the view (resp. the controller), and the second argument is the type of the controller (resp. view) associated with the view (resp. controller). 
+In the listing 1, the first template argument is *SymbolistModel* for both controller and view as this is the class representing the model in the symbolist application.
+Declaring the type of the associated controller, or view, as a template argument, enables type checking when a view and a controller are linked together.
+The listing 2 exemplifies the linking phase between *DrawingToolsController* and *DrawingToolsComponent*, which is done by their respective parent classes, *PaletteController* and *PaletteComponent*.
 
 ```C++
 /**
@@ -149,14 +155,14 @@ public:
     /**
      * PaletteController generates its child controller, DrawingToolsController.
      */
-    inline PaletteController(SymbolistModel* model)
+    inline PaletteController()
     {
         drawing_tools_controller = unique_ptr<DrawingToolsController >(new DrawingToolsController());
-        drawing_tools_controller->setParentController(this);
-        drawing_tools_controller->setModel(model);
 
-        // Attach drawing tools controller as an observer of the model.
-        model->attach(drawing_tools_controller); 
+        /* 
+         * Links the drawing tools controller to its parent controller.
+         */
+        drawing_tools_controller->setParentController(this);
     }
 
     /**
@@ -167,7 +173,30 @@ public:
     {
         getModel()->detach(drawing_tools_controller);
     }
+    
+    /*
+     * Sets the model for this instance of PaletteController
+     * and for its child controller (the drawing tools controller).
+     */
+    void setModel(SymbolistModel* model) override
+    {
+        Controller::setModel(model);
+        drawing_tools_controller->setModel(model);
 
+        // Attach drawing tools controller as an observer of the model.
+        model->attach(drawing_tools_controller);
+    }
+    
+    /*
+     * Sets the view for this instance of PaletteController
+     * and for its child controller (the drawing tools controller).
+     */
+    void setView(PaletteComponent* paletteView) override
+    {
+        Controller::setView(paletteView);
+        drawing_tools_controller->setView(paletteView->getDrawingToolsView());
+    }
+  
     /**
      * A getter for the drawing tools controller.
      */
@@ -188,15 +217,12 @@ public:
     /**
      * PaletteComponent generates its child view, DrawingToolsComponent.
      */
-    inline PaletteComponent(SymbolistModel* model)
+    inline PaletteComponent()
     {
         Component::Component();
+
         drawing_tools_view = unique_ptr<DrawingToolsComponent >(new DrawingToolsComponent());
-        drawing_tools_view->setModel(model);
-        
-        // Attaches drawing tools view as an observer of the model.
-        model->attach(drawing_tools_view);
-        
+      
         // Adds drawing tools view as a child view of palette component.
         // However, drawing tools view is not visible (visible only when toggle).
         addChildComponent(drawing_tools_view);    
@@ -212,18 +238,32 @@ public:
         getModel()->detach(drawing_tools_view);
     }
     
-    /**
-     * Here the true linking between DrawingToolsComponent
-     * and DrawingToolsController is done.
+    /*
+     * Sets the model for this instance of PaletteComponent
+     * and for its child view (the drawing tools view).
      */
-    void toggleDrawingToolsView()
+    void setModel(SymbolistModel* model) override
     {
-        if (!drawing_tools_view.isVisible())
-        {
-            drawing_tools_view->setController(getController()->getDrawingToolsController());
-            getController()->getDrawingToolsController()->setView(drawing_tools_view);
-        }
+        drawing_tools_view->setModel(model); // Inherited from the View class.
+        
+        // Attaches drawing tools view as an observer of the model.
+        model->attach(drawing_tools_view);
     }
+
+    /*
+     * Sets the controller for this instance of PaletteComponent
+     * and for its child view (the drawing tools view).
+     */
+    void setController(PaletteController* paletteController) override
+    {
+        View::setController(paletteController);
+        drawing_tools_view->setController(paletteController->getDrawingToolsController());
+    }
+
+    /**
+     * A getter for the drawing tools view.
+     */
+    inline DrawingToolsComponent* getDrawingToolsComponent() { return &drawing_tools_view; }
 
 private:
     DrawingToolsComponent drawing_tools_view;
