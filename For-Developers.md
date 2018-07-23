@@ -282,6 +282,30 @@ The figure 4 summarizes the chain of interactions between the different symbolis
 
 [[https://github.com/ramagottfried/symbolist/blob/master/Documentation/Images/DrawingToolsComponentWorkflow.png|alt="Drawing Tools Component Workflow"]]*Figure 4. A workflow for the new drawing tools functionality.*
 
+## Coding style guidelines
+In order to keep a coherent syntax all over the project's source code, the few guidelines, drawn up here, are to be respected:
+
+* Class declaration must, as much as possible, follow the "one file-one class" rule. Many classes declaration must not be hidden in one file, in order to give an explicit view of the project structure when looking at the directory architecture.
+
+* Instance variables, and all private class attributes, must be placed at the end of the class declaration.
+
+* Instance variables are declared following the *snake case* syntax (underscore is the separator for each word composing the variable identifiers). For example: ``int my_counter, my_second_counter``.
+
+* Except for the instance variables, all the other identifiers (local variables, functions and class names...) are declared following the *camel case* syntax (the first letter of the identifier is in lower case, then the first letter of each word composing the identifier are in upper case). For example: ``int myCounter``, ``void myFunction(int myCounter)``, or ``int myVeryVeryLongNamedVariable``.
+
+* An object responsible for the creation of another object in the heap (therefore calling the new operator to get the object reference) must encapsulate the object reference in a smart pointer (*unique_ptr* or *shared_ptr*, depending on the case). For example, the object A owns a reference to an object B as an instance variable. A is responsible for the creation of B. Therefore, the A constructor is as follow:
+```C++
+inline A() {
+  
+  // my_b is of type unique_ptr<B >
+  my_b = unique_ptr<B >(new B()); // Note that instance variable are snake case.   
+
+}
+```
+The use of smart pointers prevents from memory handling errors as memory leaks or cycling references...
+
+* C-style casting must be avoided. Calls to the ``dynamic_cast`` and ``static_cast`` (see the cpp reference pages about it: [dynamic_cast](https://en.cppreference.com/w/cpp/language/dynamic_cast), [static_cast](https://en.cppreference.com/w/cpp/language/static_cast)) must be preferred. Note that ``dynamic_cast`` and ``static_cast`` return NULL when the cast fails, therefore you must always test the result of these functions before going on with the code.
+
 ## Writing and generating documentation
 
 SYMBOLIST uses the Doxygen tool to write and generate the code documentation. The next section presents how to install Doxygen and how to use it, and in addition, how to write block comments so they could be integrated in the docs.
